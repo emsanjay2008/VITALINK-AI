@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VITALINK AI - Every Emergency. Every Connection. Every Second Matters.</title>
+<meta name="description" content="VITALINK AI: an intelligent crash-to-care emergency coordination ecosystem. Hackathon prototype - Road Safety Innovation Challenge 2027, IIT Madras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a class="skip" href="#home">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#home" id="brand-slot"><span class="logo"></span>VITALINK <small>AI</small></a>
+  <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <ul id="links">
+    <li><a href="#home" data-i18n="nav_home">Home</a></li>
+    <li><a href="#platform" data-i18n="nav_platform">Platform</a></li>
+    <li><a href="#ai" data-i18n="nav_ai">AI Intelligence</a></li>
+    <li><a href="#workflow" data-i18n="nav_workflow">Emergency Workflow</a></li>
+    <li><a href="#about" data-i18n="nav_about">About</a></li>
+  </ul>
+  <select class="lang" id="lang"></select>
+  <a class="btn btn-primary btn-sm" href="/platform" data-i18n="launch">Launch Platform</a>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Road Safety Innovation Challenge 2027 &middot; Theme 3</span>
+      <h1 id="hero-h" data-i18n="hero_title">Every Emergency. Every Connection. Every Second Matters.</h1>
+      <p class="lead" data-i18n="hero_sub">VITALINK AI connects the crash scene, dispatcher, ambulance and hospital in one coordinated workflow - with explainable AI that supports, never replaces, trained emergency professionals.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/platform" data-i18n="launch">Launch Platform</a>
+        <a class="btn btn-ghost" href="#platform" data-i18n="explore">Explore Technology</a>
+      </div>
+      <div class="pill-row">
+        <span class="pill">Medical Technology</span><span class="pill">Artificial Intelligence</span>
+        <span class="pill">Emergency Response</span><span class="pill">Healthcare Coordination</span>
+      </div>
+      <svg class="ecg" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
+        <path class="base" d="M0 45H600"/>
+        <path d="M0 45H120l12-8 10 8h26l10-6 8 6h30l14-38 18 78 16-52 10 12h40l10-8 10 8H600"/>
+      </svg>
+    </div>
+    <aside class="glass hero-card" aria-label="Crash-to-care workflow preview">
+      <div class="live-tag"><span class="pulse"></span> Workflow preview (simulated)</div>
+      <h3 style="margin:8px 0 6px">Crash-to-care in one view</h3>
+      <div class="live-row done"><div class="dot">1</div><div><b>Accident reported</b><span>Witness submits structured report + location</span></div></div>
+      <div class="live-row done"><div class="dot">2</div><div><b>AI-assisted assessment</b><span>Explainable urgency suggestion, gaps flagged</span></div></div>
+      <div class="live-row done"><div class="dot">3</div><div><b>Emergency notification</b><span>Dispatcher records and confirms</span></div></div>
+      <div class="live-row"><div class="dot">4</div><div><b>Ambulance coordination</b><span>Nearest available unit assigned</span></div></div>
+      <div class="live-row"><div class="dot">5</div><div><b>Hospital readiness</b><span>Trauma capacity confirmed before arrival</span></div></div>
+      <div class="live-row"><div class="dot">6</div><div><b>Patient handover</b><span>Timestamped and closed</span></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Emergency Workflow</span><h2>From crash to care, every link accounted for</h2>
+      <p>Seven tracked stages give dispatchers, ambulance crews and hospital teams one shared, timestamped picture of each case.</p></div>
+    <div class="flow" id="flow"></div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Platform</span><h2>One command centre, six connected modules</h2>
+      <p>Everything is wired to a single database, so a report becomes an assessment, a dispatch, a hospital confirmation and a closed case without re-entering data.</p></div>
+    <div class="grid g3" id="features"></div>
+  </div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">AI Intelligence</span><h2>Explainable decision support, honestly labelled</h2>
+      <p>The urgency model is a real scikit-learn classifier - and we say exactly what it is and is not.</p></div>
+    <div class="grid g2">
+      <div class="glass card">
+        <h3>What the AI does</h3>
+        <ul class="plain" style="margin-top:8px">
+          <li>Structures incident details into model features and suggests an urgency level (Low to Critical).</li>
+          <li>Shows class probabilities and the factors that raised or lowered the suggestion.</li>
+          <li>Lists missing information and uncertainty instead of hiding it.</li>
+          <li>Keeps an assessment history; dispatchers can override with a recorded reason.</li>
+        </ul>
+      </div>
+      <div class="glass card">
+        <h3>What we are upfront about</h3>
+        <ul class="plain" style="margin-top:8px">
+          <li>The model is <b>trained on synthetic data</b> - it is a demonstration of the pipeline, not a clinically validated tool.</li>
+          <li>Reported scores measure agreement with the synthetic labelling rule only, never real-world accuracy.</li>
+          <li>The "red-flag" safety floor and keyword extraction are rules, and are labelled as rules.</li>
+          <li>AI never replaces medical professionals or emergency triage protocols. In an emergency, dial 112.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Project impact</span><h2>Built to close the coordination gap</h2>
+      <p>After a crash, outcomes depend on how quickly the right people know the right things. VITALINK AI targets the hand-offs between reporter, dispatcher, ambulance and hospital. Figures below describe the prototype itself - not measured real-world results.</p></div>
+    <div class="grid g4">
+      <div class="glass-dark stat"><b>7</b><span>tracked workflow stages</span></div>
+      <div class="glass-dark stat"><b>6</b><span>connected modules</span></div>
+      <div class="glass-dark stat"><b>3</b><span>languages: English, Tamil, Hindi</span></div>
+      <div class="glass-dark stat"><b>100%</b><span>of AI output labelled decision-support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Technology stack</span><h2>Open, inspectable, reproducible</h2></div>
+    <div class="stack">
+      <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Python Flask</span><span>SQLite</span>
+      <span>scikit-learn</span><span>Leaflet</span><span>OpenStreetMap</span><span>Chart.js</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">About</span><h2>The team behind VITALINK AI</h2>
+      <p>Road Safety Innovation Challenge and Hackathon 2027, organised by the Indian Institute of Technology Madras (IIT Madras). Selected theme: Theme 3 - Emergency Care that Saves Crash Victims.</p></div>
+    <div class="grid g2">
+      <article class="glass team"><div class="avatar" aria-hidden="true">ES</div><div>
+        <span class="role">Team Leader</span><h3>E M SANJAY</h3>
+        <p class="muted" style="margin-top:6px">AI Development, Backend Architecture and System Integration.</p></div></article>
+      <article class="glass team"><div class="avatar" aria-hidden="true" style="background:linear-gradient(135deg,var(--blue),var(--aqua))">MM</div><div>
+        <span class="role">Team Member</span><h3>M MANISHA</h3>
+        <p class="muted" style="margin-top:6px">UI/UX Design, Frontend Development, Research and Documentation.</p></div></article>
+    </div>
+    <div class="notice info" style="margin-top:22px"><svg class="i" width="20" height="20"><use href="#i-info"/></svg><span>This is a hackathon prototype. Ambulances, hospitals and historical cases are simulated, and no real alerts are sent. <b data-i18n="help_112">Emergency? Dial 112 (India).</b></span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">VITALINK AI &middot; "Every Emergency. Every Connection. Every Second Matters." &middot; Team Leader: E M SANJAY &middot; Team Member: M MANISHA &middot; Road Safety Innovation Challenge and Hackathon 2027, IIT Madras.</div></footer>
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/i18n.js"></script>
+<script>
+document.querySelector(".brand .logo").innerHTML = LOGO(36);
+const flowSteps = [
+  ["form","Report","Structured crash report with location"],
+  ["brain","Assess","Explainable AI urgency suggestion"],
+  ["bell","Notify","Emergency notification recorded"],
+  ["ambulance","Coordinate","Nearest ambulance assigned"],
+  ["hospital","Prepare","Hospital readiness confirmed"],
+  ["check","Handover","Patient handover recorded"]
+];
+document.getElementById("flow").innerHTML = flowSteps.map(s =>
+  `<div class="flow-step"><div class="flow-ico">${ICON(s[0]).replace('width="20" height="20"','width="28" height="28"')}</div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join("");
+const feats = [
+  ["alert","Incident reporting","Validated reports with GPS permission, map picking and automatic incident IDs."],
+  ["grid","Command dashboard","Live-style KPIs, incident map, filterable table and activity timeline."],
+  ["brain","AI intelligence centre","Urgency suggestions with contributing factors, uncertainty and history."],
+  ["ambulance","Ambulance coordination","Availability, assignment, dispatch workflow and map locations."],
+  ["hospital","Hospital readiness","ED and trauma status, last update and contacts - editable by authorised demo users."],
+  ["chart","Analytics centre","Categories, locations, workflow durations, assignments and monthly trends."]
+];
+document.getElementById("features").innerHTML = feats.map(f =>
+  `<article class="glass feature"><div class="ico">${ICON(f[0])}</div><h3>${f[1]}</h3><p>${f[2]}</p></article>`).join("");
+initLangSelect();
+const menu = document.getElementById("menu"), links = document.getElementById("links");
+menu.addEventListener("click", () => { const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o); });
+links.addEventListener("click", () => links.classList.remove("open"));
+</script>
+</body>
+</html>

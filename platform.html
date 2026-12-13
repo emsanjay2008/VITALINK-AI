@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VITALINK AI - Command Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <nav class="side" aria-label="Platform">
+    <a class="brand" href="/"><span id="logo"></span>VITALINK <small>AI</small></a>
+    <a class="nl" href="#/dashboard" data-v="dashboard"><svg class="i" width="20" height="20"><use href="#i-grid"/></svg><span data-i18n="pn_dashboard">Command Centre</span></a>
+    <a class="nl" href="#/report" data-v="report"><svg class="i" width="20" height="20"><use href="#i-alert"/></svg><span data-i18n="pn_report">Report Incident</span></a>
+    <a class="nl" href="#/ai" data-v="ai"><svg class="i" width="20" height="20"><use href="#i-brain"/></svg><span data-i18n="pn_ai">AI Intelligence</span></a>
+    <a class="nl" href="#/ambulances" data-v="ambulances"><svg class="i" width="20" height="20"><use href="#i-ambulance"/></svg><span data-i18n="pn_ambulance">Ambulances</span></a>
+    <a class="nl" href="#/hospitals" data-v="hospitals"><svg class="i" width="20" height="20"><use href="#i-hospital"/></svg><span data-i18n="pn_hospital">Hospitals</span></a>
+    <a class="nl" href="#/cases" data-v="cases"><svg class="i" width="20" height="20"><use href="#i-route"/></svg><span data-i18n="pn_cases">Case Tracking</span></a>
+    <a class="nl" href="#/analytics" data-v="analytics"><svg class="i" width="20" height="20"><use href="#i-chart"/></svg><span data-i18n="pn_analytics">Analytics</span></a>
+    <a class="nl" href="#/about" data-v="about"><svg class="i" width="20" height="20"><use href="#i-info"/></svg><span data-i18n="pn_about">About</span></a>
+    <div class="sp"></div>
+    <div class="sim" data-i18n="sim_notice">Simulated prototype data - not connected to real emergency services. In a real emergency call 112.</div>
+  </nav>
+
+  <div class="main" id="main">
+    <header class="top">
+      <h1 id="title">Command Centre</h1>
+      <select class="lang" id="lang"></select>
+      <div class="who"><span id="who"></span>
+        <button class="btn btn-ghost btn-sm" id="loginBtn" data-i18n="login">Demo sign in</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="view" id="v-dashboard" style="padding:0">
+      <div class="kpis" id="kpis"></div>
+      <div class="row2">
+        <div class="glass card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div><h3>Incident map</h3><p class="muted">Incidents, ambulances and hospitals (simulated)</p></div>
+            <label class="chk" style="margin:0"><input type="checkbox" id="simToggle" checked> Live simulation</label></div>
+          <div class="map" id="map-dash" style="margin-top:10px"></div>
+          <div class="legend"><span><i style="background:#FF777D"></i>High/Critical</span><span><i style="background:#7189E8"></i>Moderate</span><span><i style="background:#8BC53F"></i>Low</span><span><i style="background:#273B49;border-radius:2px"></i>Ambulance</span><span><i style="background:#38E3D0;border-radius:2px"></i>Hospital</span></div></div>
+        <div class="glass card"><h3>Emergency activity timeline</h3><p class="muted"><span class="live-tag"><span class="pulse"></span>updates every few seconds</span></p>
+          <ul class="feed" id="feed"></ul></div>
+      </div>
+      <div class="row2b">
+        <div class="glass card"><h3>Incidents by category</h3><div class="chart-box"><canvas id="ch-cat"></canvas></div></div>
+        <div class="glass card"><h3>Hospital ED readiness &amp; pending notifications</h3>
+          <div class="chart-box" style="height:170px"><canvas id="ch-hosp"></canvas></div>
+          <h3 style="margin-top:14px">Pending emergency notifications</h3><ul class="feed" id="pend" style="max-height:130px"></ul></div>
+      </div>
+      <div class="glass card"><h3>Incident management</h3>
+        <div class="toolbar">
+          <input id="q" type="search" data-i18n-ph="search" placeholder="Search incidents..." aria-label="Search incidents">
+          <select id="fStatus" aria-label="Status"><option value="">Status: all</option><option value="active">Active</option><option value="closed">Closed</option></select>
+          <select id="fUrg" aria-label="Urgency"><option value="">Urgency: all</option><option>Critical</option><option>High</option><option>Moderate</option><option>Low</option></select>
+        </div>
+        <div class="tw" style="max-height:420px"><table><thead><tr><th>ID</th><th>Location</th><th>Category</th><th>People</th><th>Urgency</th><th>Stage</th><th>Status</th><th>Reported</th></tr></thead><tbody id="tbl"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section class="view" id="v-report" style="padding:0">
+      <div class="row2">
+        <form class="glass card" id="repForm" novalidate>
+          <h3 data-i18n="pn_report">Report Incident</h3>
+          <p class="muted" style="margin-bottom:14px">Report what you can see. If someone needs help right now, call <b>112</b> first - this prototype does not contact real services.</p>
+          <div class="fgrid">
+            <div class="field"><label for="f_id" data-i18n="f_id">Incident ID</label><input id="f_id" readonly aria-readonly="true"><div class="ferr"></div></div>
+            <div class="field"><label for="occurred_at" data-i18n="f_datetime">Date and time</label><input type="datetime-local" id="occurred_at" name="occurred_at"><div class="ferr" data-e="occurred_at"></div></div>
+          </div>
+          <div class="field"><label for="location" data-i18n="f_location">Accident location</label><input id="location" name="location" maxlength="160" placeholder="Road, junction or landmark" autocomplete="off"><div class="ferr" data-e="location"></div></div>
+          <div class="fgrid">
+            <div class="field"><label for="zone" data-i18n="f_zone">Nearest area</label><select id="zone" name="zone"></select><div class="ferr" data-e="zone"></div></div>
+            <div class="field"><label for="category" data-i18n="f_category">Accident category</label><select id="category" name="category"></select><div class="ferr" data-e="category"></div></div>
+          </div>
+          <div class="field"><label data-i18n="f_gps">GPS coordinates</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px">
+              <input id="lat" name="lat" inputmode="decimal" placeholder="Latitude" aria-label="Latitude"><input id="lng" name="lng" inputmode="decimal" placeholder="Longitude" aria-label="Longitude">
+              <button type="button" class="btn btn-dark btn-sm" id="gpsBtn" data-i18n="btn_gps">Use my location</button></div>
+            <div class="ferr" data-e="gps"></div><p class="muted">Location is only read after you allow it in your browser. You can also click the map.</p></div>
+          <div class="fgrid">
+            <div class="field"><label for="people_affected" data-i18n="f_people">People potentially affected</label><input type="number" id="people_affected" name="people_affected" min="1" max="100" value="1"><div class="ferr" data-e="people_affected"></div></div>
+            <div class="field"><label for="injuries_text" data-i18n="f_injuries">Reported injuries or symptoms</label><input id="injuries_text" name="injuries_text" maxlength="300" placeholder="e.g. heavy bleeding from leg"><div class="ferr"></div></div>
+          </div>
+          <div class="field"><label>Quick injury / hazard flags (tick what you observe)</label><div class="chips" id="flags"></div></div>
+          <div class="field"><label for="witness_observations" data-i18n="f_witness">Witness observations</label><textarea id="witness_observations" rows="2" maxlength="600" placeholder="What did you see or hear?"></textarea></div>
+          <div class="field"><label for="description" data-i18n="f_desc">Incident description</label><textarea id="description" name="description" rows="3" maxlength="1200" placeholder="Describe what happened (at least 10 characters)"></textarea><div class="ferr" data-e="description"></div></div>
+          <div class="cta-row"><button class="btn btn-primary" id="submitBtn" type="submit" data-i18n="btn_submit">Submit incident</button><button class="btn btn-dark" type="reset" id="resetBtn" data-i18n="btn_reset">Clear form</button></div>
+        </form>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="glass card"><h3>Pick location on map</h3><p class="muted">Click the map to set GPS coordinates.</p><div class="map" id="map-rep" style="height:300px;margin-top:10px"></div></div>
+          <div class="glass card" id="repResult" hidden></div>
+
+          <div class="glass card" id="responseDemo">
+            <h3>Experimental EMS Response-Time Prediction</h3>
+            <p class="muted">
+              Research demonstration using historical San Francisco EMS data.
+              This is not a Chennai ambulance ETA.
+            </p>
+
+            <div class="field">
+              <label for="responseType">EMS response type</label>
+              <select id="responseType">
+                <option value="ALS">ALS</option>
+                <option value="AMB">AMB</option>
+                <option value="BLS">BLS</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="responseDay">Day of week (0–6)</label>
+              <input type="number" id="responseDay" min="0" max="6" value="2">
+            </div>
+
+            <div class="field">
+              <label for="responseMonth">Training month</label>
+              <select id="responseMonth">
+                <option value="11">November</option>
+                <option value="12" selected>December</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary" id="predictResponseBtn" type="button">
+              Run experimental prediction
+            </button>
+
+            <div id="responsePredictionResult" style="margin-top:14px" aria-live="polite"></div>
+          </div>
+
+        </div>
+      </div>
+      <div class="glass card"><h3>Saved incident records</h3><p class="muted">Most recent reports stored in the SQLite database.</p>
+        <div class="tw" style="max-height:300px;margin-top:10px"><table><thead><tr><th>ID</th><th>Location</th><th>Category</th><th>People</th><th>Urgency</th><th>Reported</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+    </section>
+
+    <!-- AI -->
+    <section class="view" id="v-ai" style="padding:0">
+      <div class="notice" style="margin-bottom:16px"><svg class="i" width="20" height="20"><use href="#i-shield"/></svg><span data-i18n="ai_disclaimer">Decision-support only.</span></div>
+      <div class="row2">
+        <div class="glass card">
+          <div class="field" style="max-width:420px"><label for="aiSel">Incident to analyse</label><select id="aiSel"></select></div>
+          <div id="aiOut"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="glass card" id="modelCard"></div>
+        </div>
+      </div>
+      <div class="glass card"><h3>Assessment history</h3><div class="tw" style="max-height:340px;margin-top:10px"><table><thead><tr><th>Time</th><th>Incident</th><th>Category</th><th>Suggested</th><th>Confidence</th><th>Dispatcher decision</th></tr></thead><tbody id="aiHist"></tbody></table></div></div>
+    </section>
+
+    <!-- AMBULANCES -->
+    <section class="view" id="v-ambulances" style="padding:0">
+      <div class="row2">
+        <div class="glass card"><h3>Ambulance locations</h3><p class="muted">Simulated units. Positions update while a unit is en route.</p><div class="map tall" id="map-amb" style="margin-top:10px"></div></div>
+        <div class="glass card"><h3>Dispatch queue</h3><p class="muted">Cases waiting for notification or an ambulance.</p><div id="queue" style="margin-top:8px"></div></div>
+      </div>
+      <div class="glass card"><h3>Fleet status</h3><div class="tw" style="margin-top:10px"><table><thead><tr><th>Unit</th><th>Base</th><th>Crew</th><th>Status</th><th>Assigned case</th><th>Updated</th><th>Update status</th></tr></thead><tbody id="ambTbl"></tbody></table></div></div>
+    </section>
+
+    <!-- HOSPITALS -->
+    <section class="view" id="v-hospitals" style="padding:0">
+      <div class="notice info" style="margin-bottom:16px"><svg class="i" width="20" height="20"><use href="#i-info"/></svg><span>All hospitals are <b>simulated</b> (names, locations and phone numbers are placeholders). Sign in as <b>Hospital Coordinator</b> to update readiness.</span></div>
+      <div class="grid g3" id="hospGrid"></div>
+      <div class="glass card" style="margin-top:18px"><h3>Hospital map</h3><div class="map" id="map-hosp" style="margin-top:10px"></div></div>
+    </section>
+
+    <!-- CASES -->
+    <section class="view" id="v-cases" style="padding:0">
+      <div class="row2" style="grid-template-columns:340px 1fr">
+        <div class="glass card"><h3>Cases</h3><div class="toolbar" style="margin:8px 0"><select id="caseFilter" aria-label="Case filter"><option value="active">Active</option><option value="">All</option><option value="closed">Closed</option></select></div><div class="case-list" id="caseList"></div></div>
+        <div class="glass card" id="caseDetail"><p class="muted">Select a case to see its timeline.</p></div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="view" id="v-analytics" style="padding:0">
+      <div class="notice info" style="margin-bottom:16px"><svg class="i" width="20" height="20"><use href="#i-info"/></svg><span id="anNotice"></span></div>
+      <div class="row3">
+        <div class="glass card"><h3>Category distribution</h3><div class="chart-box"><canvas id="a-cat"></canvas></div></div>
+        <div class="glass card"><h3>Location distribution</h3><div class="chart-box"><canvas id="a-zone"></canvas></div></div>
+        <div class="glass card"><h3>Urgency distribution</h3><div class="chart-box"><canvas id="a-urg"></canvas></div></div>
+      </div>
+      <div class="row2b">
+        <div class="glass card"><h3>Monthly incident reports</h3><div class="chart-box"><canvas id="a-month"></canvas></div></div>
+        <div class="glass card"><h3>Workflow durations (avg minutes per stage)</h3><div class="chart-box"><canvas id="a-dur"></canvas></div><p class="muted" id="durNote" style="margin-top:6px"></p></div>
+      </div>
+      <div class="row2b">
+        <div class="glass card"><h3>Ambulance assignment statistics</h3><div class="chart-box"><canvas id="a-amb"></canvas></div></div>
+        <div class="glass card"><h3>Hospital readiness trend</h3><p class="muted">Monthly average: 2 = Ready, 1 = Limited, 0 = At capacity</p><div class="chart-box"><canvas id="a-trend"></canvas></div></div>
+      </div>
+      <div class="row2b">
+        <div class="glass card"><h3>Duration table</h3><div class="tw" style="margin-top:8px"><table><thead><tr><th>Stage transition</th><th>Avg min</th><th>Cases</th></tr></thead><tbody id="durTbl"></tbody></table></div></div>
+        <div class="glass card"><h3>Assignments by unit</h3><div class="tw" style="margin-top:8px"><table><thead><tr><th>Unit</th><th>Cases</th></tr></thead><tbody id="ambAnTbl"></tbody></table></div></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" id="v-about" style="padding:0">
+      <div class="glass card" style="margin-bottom:18px"><span class="eyebrow" style="color:var(--aqua-d)">Project</span><h2 style="margin:6px 0">VITALINK AI</h2>
+        <p>An Intelligent Crash-to-Care Emergency Coordination Ecosystem.</p>
+        <dl class="kv" style="margin-top:12px"><dt>Hackathon</dt><dd>Road Safety Innovation Challenge and Hackathon 2027</dd><dt>Organiser</dt><dd>Indian Institute of Technology Madras (IIT Madras)</dd><dt>Theme</dt><dd>Theme 3 - Emergency Care that Saves Crash Victims</dd><dt>Category</dt><dd>Medical Technology | Artificial Intelligence | Emergency Response | Healthcare Coordination</dd></dl></div>
+      <div class="grid g2">
+        <article class="glass team"><div class="avatar">ES</div><div><span class="role">Team Leader</span><h3>E M SANJAY</h3><p class="muted" style="margin-top:6px">AI Development, Backend Architecture and System Integration.</p></div></article>
+        <article class="glass team"><div class="avatar" style="background:linear-gradient(135deg,var(--blue),var(--aqua))">MM</div><div><span class="role">Team Member</span><h3>M MANISHA</h3><p class="muted" style="margin-top:6px">UI/UX Design, Frontend Development, Research and Documentation.</p></div></article>
+      </div>
+      <div class="glass card" style="margin-top:18px"><h3>Honesty statement</h3><ul class="plain" style="margin-top:8px"><li>Ambulances, hospitals and historical cases are simulated seed data; no real alerts or calls are made.</li><li>The urgency model is genuine scikit-learn machine learning trained on synthetic data; it is not clinically validated.</li><li>Analytics are computed from the prototype database and are not real-world performance statistics.</li><li>Sign-in uses fixed demo PINs and is not real authentication.</li></ul></div>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="lmT">
+  <form class="glass" id="loginForm">
+    <h3 id="lmT" data-i18n="login">Demo sign in</h3>
+    <p class="muted" style="margin:6px 0 14px">Prototype only. Demo PINs: dispatcher 1111, hospital 2222, admin 0000.</p>
+    <div class="field"><label for="lrole" data-i18n="role">Role</label><select id="lrole"><option value="dispatcher">Dispatcher</option><option value="hospital">Hospital Coordinator</option><option value="admin">Demo Admin</option></select></div>
+    <div class="field"><label for="lpin" data-i18n="pin">Demo PIN</label><input id="lpin" type="password" inputmode="numeric" autocomplete="off"></div>
+    <div class="cta-row"><button class="btn btn-primary" type="submit" data-i18n="login">Demo sign in</button><button class="btn btn-dark" type="button" id="lcancel">Cancel</button></div>
+  </form>
+</div>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
